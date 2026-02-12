@@ -7,8 +7,12 @@ import {
   deleteService,
   restoreService
 } from '../controllers/service.controller.js';
+import { authenticateToken } from '../middleware/auth.middleware.js';
 
 const router = Router();
+
+// Apply authentication middleware to all service routes
+router.use(authenticateToken);
 
 // GET /api/services - Get all services (with optional filter)
 router.get('/', getAllServices);

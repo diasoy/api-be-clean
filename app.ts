@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express, { Request, Response } from 'express';
+import authRoutes from './src/routes/auth.routes.js';
 import serviceRoutes from './src/routes/service.routes.js';
 import prisma from './src/utils/database.js';
 
@@ -25,12 +26,14 @@ app.get('/', (req: Request, res: Response) => {
     status: 'running',
     timestamp: new Date().toISOString(),
     endpoints: {
+      auth: '/api/auth',
       services: '/api/services'
     }
   });
 });
 
-// API Routes
+// API Routesauth', authRoutes);
+app.use('/api/auth', authRoutes);
 app.use('/api/services', serviceRoutes);
 
 // Error handling middleware
